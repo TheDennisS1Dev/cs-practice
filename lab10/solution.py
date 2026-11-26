@@ -11,14 +11,15 @@ def rectangle(matrix: list[list[float]], row_start: int, row_stop: int, column_s
         return []
 
     arr = np.asarray(matrix, dtype=float)
-    return arr[row_start:(row_stop + 1), column_start:(column_stop + 1)].tolist()
+
+    return arr[row_start:row_stop, column_start:column_stop].tolist()
 
 def replace_rectangle(matrix: list[list[float]], row_start: int, row_stop: int, column_start: int, column_stop: int, value: float) -> list[list[float]]:
     if not matrix:
         return []
 
     arr = np.array(matrix, dtype=float)
-    arr[row_start:(row_stop + 1), column_start:(column_stop + 1)] = value
+    arr[row_start:row_stop, column_start:column_stop] = value
     return arr.tolist()
 
 def matrix_vector_product(matrix: list[list[float]], vector: list[float]) -> list[float]:
@@ -49,5 +50,3 @@ def point_distance(first: list[float], second: list[float]) -> float:
     first_point = np.asarray(first, dtype=float)
     second_point = np.asarray(second, dtype=float)
     return float(np.linalg.norm(first_point - second_point))
-    
-print(point_distance([0, 0], [1, 0]))
