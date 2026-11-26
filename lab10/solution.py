@@ -39,7 +39,7 @@ def transpose_matrix(matrix: list[list[float]]) -> list[list[float]]:
 
 def solve_system(matrix: list[list[float]], vector: list[float]) -> list[float]:
     a = np.asarray(matrix, dtype=float)
-    b = np.asarray(matrix, dtype=float)
+    b = np.asarray(vector, dtype=float)
     return np.linalg.solve(a, b).tolist()
 
 def tensor_channel_mean(tensor: list) -> list:
